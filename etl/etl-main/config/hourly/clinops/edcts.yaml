@@ -1,0 +1,15 @@
+name: edcts
+description: Treatment sites
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/DailyUploads
+    recursive: true
+    patterns:
+      - .*/COMP 005_EDCTS.csv
+      - .*/COMP 006_EDCTS.csv
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

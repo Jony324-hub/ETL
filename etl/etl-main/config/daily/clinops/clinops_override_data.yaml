@@ -1,0 +1,17 @@
+name: clinops_override_data
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/Override Data
+    recursive: true
+    patterns:
+      - .*/Participant Statuses to Override.xlsx
+    parser:
+      worksheet_skip_lines:
+        Statuses: 0
+
+  cleanup: false
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

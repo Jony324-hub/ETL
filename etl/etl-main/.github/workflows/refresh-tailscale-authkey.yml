@@ -1,0 +1,20 @@
+name: Refresh Tailscale auth key
+
+on:
+  schedule:
+    - cron: '0 5 1 * *'
+
+jobs:
+  refresh-tailscale-auth-key:
+    runs-on: arm64-worker
+    steps:
+      - name: Refresh Tailscale auth key
+        env:
+          TS_API_CLIENT_ID: ${{ secrets.TS_API_CLIENT_ID }}
+          TS_API_CLIENT_SECRET: ${{ secrets.TS_API_CLIENT_SECRET }}
+          # needs: codespace, gist, read:org, repo, workflow
+          # also needs: admin access to repo and access to Codespaces set in Org Admin
+          GH_TOKEN: ${{ secrets.TSAUTHKEY_GITHUB_TOKEN }}
+        run: |
+          # https://tailscale.com/kb/1215/oauth-clients/?q=oauth#get-authkey-utility
+          gh secret set TAILSCALE_KEY -a codespaces -R compasspathways/etl --body "$(/home/runner/go/bin/get-authkey -reusable -tags tag:codespace)"

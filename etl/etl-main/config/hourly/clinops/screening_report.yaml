@@ -1,0 +1,17 @@
+name: screening_report
+description: Screening report
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/DailyUploads
+    recursive: true
+    patterns:
+      - .*/COMP 005_Screening_Report.csv
+      - .*/COMP 006_Screening_Report.csv
+    parser:
+      skip_lines: 1
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

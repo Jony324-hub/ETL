@@ -1,0 +1,12 @@
+name: patient_user_login_code
+fetcher:
+  type: mongo
+  params:
+    db_name: patient
+    table_pattern: "userLoginCode"
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_patientmongo
+    overwrite: true

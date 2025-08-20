@@ -1,0 +1,37 @@
+{
+  "name": "Data Warehouse Development",
+  "dockerFile": "./Dockerfile",
+  "forwardPorts": [],
+  "postCreateCommand": "/workspaces/etl/scripts/post_create.sh",
+  "runArgs": [
+    "--device=/dev/net/tun"
+  ],
+  "features": {
+    "ghcr.io/tailscale/codespace/tailscale": {}
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.env.linux": {
+          "DBT_PROFILES_DIR": "/workspaces/datamarts/config"
+        },
+        "terminal.integrated.env.osx": {
+          "DBT_PROFILES_DIR": "/workspaces/datamarts/config"
+        }
+      },
+      "extensions": [
+        "eamodio.gitlens",
+        "mechatroner.rainbow-csv",
+        "redhat.vscode-yaml",
+        "yzhang.markdown-all-in-one",
+        "ms-python.python",
+        "ms-python.black-formatter",
+        "GitHub.copilot"
+      ]
+    }
+  },
+  "containerEnv": {
+    "PYTHONPATH": "/workspaces/etl",
+    "SKIP_STASH": "TRUE"
+  }
+}

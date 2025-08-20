@@ -1,0 +1,13 @@
+name: tier_2_trainers
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/DELTAxCCI/Shared%20Documents
+    recursive: true
+    patterns:
+      - .*/Tier II trainers for Metabase.xlsx
+  cleanup: false
+dumper:
+  type: postgres
+  params:
+    schema: src_therapist_companion

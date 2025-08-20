@@ -1,0 +1,17 @@
+name: visit_summary_report
+description: Visit Summary report. IRT, to replace the screening/rando reports.
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/DailyUploads
+    recursive: true
+    patterns:
+      - .*/COMP 005_Visit_Summary_Report.csv
+      - .*/COMP 006_Visit_Summary_Report.csv
+    parser:
+      skip_lines: 1
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

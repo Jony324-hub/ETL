@@ -1,0 +1,15 @@
+name: patient_user_login_code_staging
+fetcher:
+  cleanup: true
+  params:
+    db_name: patient
+    mongo_creds_env: MONGO_CREDS_STAGING
+    table_pattern: userLoginCode
+  type: mongo
+dumper:
+  params:
+    override_name: patient_user_login_code
+    overwrite: true
+    schema: src_patientmongo_staging
+  type: postgres
+

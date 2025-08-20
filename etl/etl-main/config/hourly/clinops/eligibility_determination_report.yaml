@@ -1,0 +1,16 @@
+name: eligibility_determination_report
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/DailyUploads
+    recursive: true
+    patterns:
+      - .*/COMP-005_Eligibility_Determination_Report.xlsx
+      - .*/COMP-006_Eligibility_Determination_Report.xlsx
+    parser:
+      skip_lines: 3
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

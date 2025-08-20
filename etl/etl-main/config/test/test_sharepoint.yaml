@@ -1,0 +1,13 @@
+name: test_sharepoint
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/DailyUploads/
+    recursive: false
+    patterns:
+      - .*/test.csv
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

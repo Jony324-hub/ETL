@@ -1,0 +1,15 @@
+name: devicedata_staging
+fetcher:
+  cleanup: true
+  params:
+    date_field: createdAt
+    db_name: patientdata
+    mongo_creds_env: MONGO_CREDS_STAGING
+    table_pattern: devicedata.*
+  type: mongo
+max_days: 200
+dumper:
+  params:
+    override_name: devicedata
+    schema: src_patientmongo_staging
+  type: postgres

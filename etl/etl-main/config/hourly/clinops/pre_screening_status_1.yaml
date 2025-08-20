@@ -1,0 +1,15 @@
+name: pre_screening_status_1
+description: Pre screening status for protocol version 1
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/DailyUploads
+    recursive: true
+    patterns:
+      - .*/COMP 005_Pre-Screening_Status_1.xls
+      - .*/COMP 005_Pre-Screening_Status_Report_1.xls
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

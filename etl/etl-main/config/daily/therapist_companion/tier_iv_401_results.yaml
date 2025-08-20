@@ -1,0 +1,13 @@
+name: tier_iv_401_results
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/DELTAxCCI/Shared%20Documents
+    recursive: true
+    patterns:
+      - .*/tier_iv_401_results.csv
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_therapist_companion

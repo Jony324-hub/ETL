@@ -1,0 +1,14 @@
+name: patient_conversations_staging
+fetcher:
+  cleanup: true
+  params:
+    db_name: patient
+    mongo_creds_env: MONGO_CREDS_STAGING
+    table_pattern: conversations
+  type: mongo
+dumper:
+  params:
+    override_name: patient_conversations
+    overwrite: true
+    schema: src_patientmongo_staging
+  type: postgres

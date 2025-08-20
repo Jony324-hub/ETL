@@ -1,0 +1,18 @@
+name: clinops_training_report
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinicalOperations/Shared%20Documents/03.%20External%20Workspace/TRD%20Phase%20III%20Working%20Folder/COMP005/09-Third%20Parties/CCI/09.01-Third%20Party%20Oversight/09.01.01-Qualification%20and%20Compliance/Therapist%20Training/01%20ClinOps%20Scheduler%20for%20Therapist%20Training
+    recursive: true
+    patterns:
+      - .*/Clinical Operations Therapist Training Tracker.xlsx
+    parser:
+      use_openpyxl: true # For some mysterious reason, pyexcel runs out of memory on this file, so using openpyxl instead
+      worksheet_skip_lines:
+        ClinOps Report for Training: 0
+        Assisting Therapists: 0
+  cleanup: false
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

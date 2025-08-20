@@ -1,0 +1,15 @@
+name: V1a_session_report
+description: Contains the information and dates of Participant v1a sessions
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/v1aSession_005and006
+    recursive: true
+    patterns:
+      - .*/COMP_005_V1a visit report.xlsx
+      - .*/COMP_006_V1a visit report.xlsx
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

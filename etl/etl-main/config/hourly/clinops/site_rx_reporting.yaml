@@ -1,0 +1,20 @@
+name: site_rx_reporting
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/SiteRx
+    recursive: true
+    patterns:
+      - .*/SiteRx Middleware Compass Reporting_vFinal.*.xlsx
+    parser:
+      worksheet_skip_lines:
+        Compass PatientPath Logins: 9
+        Patient Report: 65
+        Compass DNQ Summary: 24
+        Compass CPN Summary: 8
+
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

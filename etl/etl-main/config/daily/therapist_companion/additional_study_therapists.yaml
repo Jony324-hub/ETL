@@ -1,0 +1,13 @@
+name: additional_study_therapists
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/DELTAxCCI/Shared%20Documents
+    recursive: true
+    patterns:
+      - .*/comp108&103_therapists.csv
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_therapist_companion

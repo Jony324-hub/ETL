@@ -1,0 +1,17 @@
+name: icon_study_analytics_comp_005
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/SiteRx
+    recursive: true
+    patterns:
+      - .*/ICON - Compass 005 Study - Study Analytics.*.xlsx
+    parser:
+      worksheet_skip_lines:
+        All Referral Details: 0
+
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

@@ -1,0 +1,56 @@
+name: Daily ETL Job
+
+on:
+  schedule:
+    # Runs daily at 00:00 GMT
+    - cron: "0 0 * * *"
+
+jobs:
+  run-script:
+    runs-on: arm64-etl-worker
+    environment: production # Optional: Specify the environment to use
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Configure AWS credentials
+        uses: compasspathways/aws-login@v1.1.0
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          environment: "data-platform"
+          region: "eu-west-2"
+
+      - name: Configure AWS Secrets Manager
+        uses: abhilash1in/aws-secrets-manager-action@v2.1.0
+        with:
+          secrets: compasspathways/etl
+          parse-json: true
+
+      - name: Write PEM
+        run: |
+          echo "${{ secrets.SHAREPOINT_PEM }}" | base64 --decode > sharepoint.pem || echo "${{ secrets.SHAREPOINT_PEM }}" | base64 -d > sharepoint.pem
+
+      - name: Run script
+        run: |
+          unset AWS_SESSION_TOKEN
+
+          export SHAREPOINT_TENANT=${COMPASSPATHWAYS_ETL_SHAREPOINT_TENANT}
+          export SHAREPOINT_CLIENT_ID=${COMPASSPATHWAYS_ETL_SHAREPOINT_CLIENT_ID}
+          export SHAREPOINT_THUMBPRINT=${COMPASSPATHWAYS_ETL_SHAREPOINT_THUMBPRINT}
+          export AWS_ACCESS_KEY_ID=${COMPASSPATHWAYS_ETL_AWS_ACCESS_KEY_ID}
+          export AWS_SECRET_ACCESS_KEY=${COMPASSPATHWAYS_ETL_AWS_SECRET_ACCESS_KEY}
+          export AWS_DEFAULT_REGION=${COMPASSPATHWAYS_ETL_AWS_DEFAULT_REGION}
+          export DB_CONNECTION=${COMPASSPATHWAYS_ETL_DB_CONNECTION}
+          export APOLLO_AUTH_TOKEN=${COMPASSPATHWAYS_ETL_APOLLO_AUTH_TOKEN}
+          export AZURE_APP_CLIENT_SECRET=${COMPASSPATHWAYS_ETL_AZURE_APP_CLIENT_SECRET}
+          export MONGO_CREDS=${COMPASSPATHWAYS_ETL_MONGO_CREDS}
+          export CHANTELLE_API_KEY=${COMPASSPATHWAYS_ETL_CHANTELLE_API_KEY}
+          export PYTHONPATH=${{ github.workspace }}
+
+          ./run.sh config/daily

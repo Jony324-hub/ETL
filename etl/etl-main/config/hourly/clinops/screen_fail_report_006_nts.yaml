@@ -1,0 +1,14 @@
+name: screen_fail_report_006_nts
+description: Descriptions of Screen Failures for COMP 006
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/DailyUploads
+    recursive: true
+    patterns:
+      - .*/COMP006_SF_Report_NTS.csv
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

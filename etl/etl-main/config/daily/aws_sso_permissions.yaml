@@ -1,0 +1,11 @@
+name: aws_sso_permissions
+fetcher:
+  type: aws_sso_permissions
+  params:
+    role_arn: "arn:aws:iam::527451743096:role/ssoadmin_readonly"
+    aws_region: "eu-west-2"
+dumper:
+  type: postgres
+  params:
+    schema: src_aws_reports
+    overwrite: true

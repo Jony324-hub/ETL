@@ -1,0 +1,12 @@
+name: patient_user
+fetcher:
+  type: mongo
+  params:
+    db_name: patient
+    table_pattern: "user"
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_patientmongo
+    overwrite: true

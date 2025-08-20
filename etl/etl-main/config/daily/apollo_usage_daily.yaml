@@ -1,0 +1,15 @@
+name: apollo_usage_daily
+fetcher:
+  type: cmd
+  params:
+    cmd: |
+      curl 'https://graphql.api.apollographql.com/api/graphql' \
+      -H 'authority: graphql.api.apollographql.com' \
+      -H 'accept: */*' \
+      -H 'content-type: application/json' \
+      -H 'cookie: authtoken=$APOLLO_AUTH_TOKEN' \
+      --data-raw '{"operationName":"UsageQuery","variables":{"accountId":"compass-pathways"},"extensions":{"persistedQuery":{"version":1,"sha256Hash":"60baa387d79d7735a041dd3c351dfa2367025b790904a908fdcb11ddbaa3763b"}}}'
+dumper:
+  type: postgres
+  params:
+    schema: src_eng_systems

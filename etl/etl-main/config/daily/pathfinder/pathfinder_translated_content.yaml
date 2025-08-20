@@ -1,0 +1,14 @@
+name: pathfinder_translated_content
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/Override Data
+    recursive: true
+    patterns:
+      - .*/translated_content_all_studies.csv
+
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_pathfinder_amplitude

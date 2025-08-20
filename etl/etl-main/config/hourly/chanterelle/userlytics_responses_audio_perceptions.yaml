@@ -1,0 +1,14 @@
+name: userlytics_responses_audio_perceptions
+description: Upload of Userlytics data with audio perceptions
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/Clinops Training Report
+    recursive: true
+    patterns:
+      - .*/Userlytics data_perceptions_audio_recordings_20240703_NT.xlsx
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_chanterelle

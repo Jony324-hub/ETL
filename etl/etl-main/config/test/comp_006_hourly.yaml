@@ -1,0 +1,21 @@
+name: comp_006_hourly
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/DailyUploads/
+    recursive: false
+    patterns:
+      - .*/COMP 006_EDCNTS.csv
+      - .*/COMP 006_EDCTS.csv
+      - .*/COMP 006_Pre-Screening_Status.xls
+      - .*/COMP 006_Site_Status_Summary_Report.csv
+      - .*/COMP 006_Visit_Summary_Report.csv
+      - .*/COMP-006_Eligibility_Determination_Report.xls
+      - .*/COMP-006_Event_Detail_Report.xls
+      - .*/COMP 006_Randomization_Report.csv
+      - .*/COMP 006_Baseline_Report.csv
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

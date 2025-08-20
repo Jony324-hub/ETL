@@ -1,0 +1,12 @@
+name: patient_changelog
+fetcher:
+  type: mongo
+  params:
+    db_name: patient
+    table_pattern: "changelog"
+  cleanup: true
+dumper:
+  type: postgres
+  params:
+    schema: src_patientmongo
+    overwrite: true

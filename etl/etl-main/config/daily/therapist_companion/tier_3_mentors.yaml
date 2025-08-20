@@ -1,0 +1,13 @@
+name: tier_3_mentors
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/DELTAxCCI/Shared%20Documents
+    recursive: true
+    patterns:
+      - .*/Tier III mentor and therapist list.xlsx
+  cleanup: false
+dumper:
+  type: postgres
+  params:
+    schema: src_therapist_companion

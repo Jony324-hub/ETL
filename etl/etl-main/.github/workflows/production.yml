@@ -1,0 +1,14 @@
+name: Production
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  terraform:
+    uses: ./.github/workflows/terraform.yml
+    with:
+        apply: true
+        working_directory: ./.infra/terraform
+    secrets: inherit

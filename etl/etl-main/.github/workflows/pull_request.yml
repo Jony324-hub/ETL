@@ -1,0 +1,12 @@
+name: Pull request
+
+on:
+  pull_request:
+
+jobs:
+  terraform:
+    uses: ./.github/workflows/terraform.yml
+    with:
+        apply: false
+        working_directory: ./.infra/terraform
+    secrets: inherit

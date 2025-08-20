@@ -1,0 +1,13 @@
+name: devicedata
+fetcher:
+  type: mongo
+  params:
+    db_name: patientdata
+    date_field: createdAt 
+    table_pattern: "devicedata.*"
+  cleanup: true
+max_days: 200
+dumper:
+  type: postgres
+  params:
+    schema: src_patientmongo

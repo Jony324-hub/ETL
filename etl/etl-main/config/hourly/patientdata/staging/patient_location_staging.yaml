@@ -1,0 +1,14 @@
+name: patient_location_staging
+fetcher:
+  cleanup: true
+  params:
+    db_name: patient
+    mongo_creds_env: MONGO_CREDS_STAGING
+    table_pattern: location
+  type: mongo
+dumper:
+  params:
+    override_name: patient_location
+    overwrite: true
+    schema: src_patientmongo_staging
+  type: postgres

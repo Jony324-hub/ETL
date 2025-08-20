@@ -1,0 +1,11 @@
+name: test_sharepoint_archive
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/ClinOpsReports/Shared%20Documents/Archive/2024/02/
+    recursive: true
+  cleanup: false
+dumper:
+  type: postgres
+  params:
+    schema: src_clinops_reports

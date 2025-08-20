@@ -1,0 +1,13 @@
+name: refresher_meta_upload_list
+fetcher:
+  type: sharepoint
+  params:
+    path: https://compasspathway.sharepoint.com/sites/TherapistTraining/Shared%20Documents/Therapist Training/02. Training Ops/05. Tier IV/01. Tracking & Documentation/05. Refresher Trainings/01. MetaBase Upload Excel
+    recursive: true
+    patterns:
+      - .*/Refresher Meta Upload List.xlsx
+  cleanup: false
+dumper:
+  type: postgres
+  params:
+    schema: src_therapist_companion
